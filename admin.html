@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Admin - Election Overlay (GitHub)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="admin">
+  <h1>Election Admin (GitHub)</h1>
+  <p class="note">This admin can save data.json directly to your GitHub repo using the GitHub REST API.<br>
+  You must provide: <strong>Owner</strong>, <strong>Repo</strong>, <strong>Branch</strong> and a <strong>Personal Access Token</strong> (repo scope).</p>
+
+  <div class="form-row">
+    <label>Owner (user/org)</label>
+    <input id="ghOwner" placeholder="github-username">
+  </div>
+  <div class="form-row">
+    <label>Repo name</label>
+    <input id="ghRepo" placeholder="repo-name">
+  </div>
+  <div class="form-row">
+    <label>Branch</label>
+    <input id="ghBranch" placeholder="main">
+  </div>
+  <div class="form-row">
+    <label>Personal Access Token (store locally)</label>
+    <input id="ghToken" placeholder="ghp_xxx..." type="password">
+  </div>
+
+  <button id="loadBtn">Load data.json from repo</button>
+  <button id="saveBtn" style="background:#2a7">Save data.json to repo</button>
+  <button id="seedBtn" style="background:#48a">Seed demo data</button>
+
+  <hr>
+
+  <div id="states"></div>
+  <button id="addState" style="margin-top:12px">+ Add state</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+// admin actions
+document.getElementById('addState').addEventListener('click', ()=>{
+  addStateRow({name:'New State', count:0, color:'#ffffff', icon:''});
+});
+
+document.getElementById('seedBtn').addEventListener('click', async ()=>{
+  const demo = {
+    kerala: {name:'Kerala', count:12, color:'#7dd3fc', icon:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Seal_of_Kerala.svg/512px-Seal_of_Kerala.svg.png'},
+    karnataka: {name:'Karnataka', count:18, color:'#fde68a', icon:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Emblem_of_Karnataka.svg/512px-Emblem_of_Karnataka.svg.png'},
+    tamil_nadu: {name:'Tamil Nadu', count:9, color:'#fca5a5', icon:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Emblem_of_Tamil_Nadu.svg/512px-Emblem_of_Tamil_Nadu.svg.png'}
+  };
+  loadToEditor(demo);
+});
+
+document.getElementById('loadBtn').addEventListener('click', async ()=>{
+  const owner = document.getElementById('ghOwner').value.trim();
+  const repo = document.getElementById('ghRepo').value.trim();
+  const branch = document.getElementById('ghBranch').value.trim() || 'main';
+  if(!owner || !repo){ alert('Owner and repo required'); return; }
+  try{
+    const data = await githubGetFile(owner, repo, 'data.json', branch);
+    loadToEditor(data.content);
+    alert('Loaded data.json from repo');
+  }catch(err){ alert('Load failed: '+err.message); }
+});
+
+document.getElementById('saveBtn').addEventListener('click', async ()=>{
+  const owner = document.getElementById('ghOwner').value.trim();
+  const repo = document.getElementById('ghRepo').value.trim();
+  const branch = document.getElementById('ghBranch').value.trim() || 'main';
+  const token = document.getElementById('ghToken').value.trim();
+  if(!owner||!repo||!token){ alert('Owner, repo and token required'); return; }
+  const obj = gatherEditorData();
+  const content = JSON.stringify(obj, null, 2);
+  try{
+    await githubPutFile(owner, repo, 'data.json', content, branch, token);
+    alert('Saved successfully to '+owner+'/'+repo+' (branch '+branch+')');
+  }catch(err){ alert('Save failed: '+err.message); }
+});
+
+// helper functions (editor rows) are in script.js
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+body{font-family:Inter,Arial,Helvetica;background:#0b0b0b;color:#eee;margin:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.admin{max-width:980px;margin:0 auto}
+.form-row{margin-bottom:10px}
+input[type=text], input[type=password], input[type=number]{width:100%;padding:8px;border-radius:6px;border:1px solid #333;background:#111;color:#fff}
+button{padding:8px 12px;border-radius:6px;border:none;background:#ff3b30;color:#fff;cursor:pointer}
+.note{font-size:13px;color:#bbb}
+
+.overlay-wrap{display:flex;gap:14px;align-items:flex-start;justify-content:center;padding:18px}
+.state-card{min-width:220px;padding:14px;border-radius:12px;background:linear-gradient(145deg,#ffffff,#e6e6e6);box-shadow:12px 12px 30px rgba(0,0,0,0.35),-8px -8px 20px rgba(255,255,255,0.05);transform-style:preserve-3d;transition:all .8s ease;overflow:hidden}
+.state-icon{width:52px;height:52px;border-radius:8px;background:#fff;object-fit:contain}
+.state-name{font-weight:800;font-size:20px;margin-top:6px;color:#111}
+.state-count{font-size:32px;font-weight:900;color:#111;margin-top:8px;transition:transform .6s, color .6s}
+.glass-shine::after{content:'';position:absolute;left:-60%;top:-40%;width:40%;height:200%;background:linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);transform:rotate(25deg);opacity:0;transition:all 1s}
+.flash{background:rgba(255,235,130,0.9) !important;box-shadow:0 20px 40px rgba(0,0,0,0.6) !important}
+
+.editor-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;padding:8px;background:#101010;border-radius:8px}
+.editor-row input{width:auto}
+.small{font-size:12px;color:#bbb}
